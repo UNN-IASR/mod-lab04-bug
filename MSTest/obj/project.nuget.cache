@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "6LmRfLhjlCk=",
+  "success": false,
+  "projectFilePath": "C:\\Users\\Andrew\\source\\repos\\mod-lab04-bug\\MSTest\\MSTest.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1108",
+      "level": "Error",
+      "message": "Обнаружен цикл. \r\n  MSTest -> MSTest (>= 4.0.2).",
+      "projectPath": "C:\\Users\\Andrew\\source\\repos\\mod-lab04-bug\\MSTest\\MSTest.csproj",
+      "filePath": "C:\\Users\\Andrew\\source\\repos\\mod-lab04-bug\\MSTest\\MSTest.csproj",
+      "libraryId": "MSTest",
+      "targetGraphs": [
+        "net9.0"
+      ]
+    }
+  ]
+}
