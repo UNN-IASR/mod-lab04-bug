@@ -2,51 +2,30 @@ using Stateless;
 
 namespace BugPro;
 
-/// <summary>
-/// Состояния бага в системе отслеживания задач
-/// </summary>
 public enum State
 {
-    Open,
-    Assigned,
-    InProgress,
-    Fixed,
-    Verified,
-    Closed,
-    Rejected
+    NewDefect,     
+    Triaging,       
+    Fixing,         
+    Reopened,      
+    Closed         
 }
 
-/// <summary>
-/// Триггеры (события), вызывающие переходы между состояниями
-/// </summary>
+
 public enum Trigger
 {
-    Assign,       // Назначить исполнителя
-    StartWork,    // Начать работу
-    Fix,          // Исправить баг
-    Verify,       // Подтвердить исправление
-    Close,        // Закрыть баг
-    Reopen,       // Переоткрыть баг
-    Reject        // Отклонить баг
+    StartTriaging,     
+    SendToFix,          
+    NotDefect,         
+    NotReproducible,   
+    Duplicate,          
+    NeedMoreInfo,       
+    ProblemSolved,      
+    ProblemNotSolved,   
+    ReturnToTriaging,   
 }
 
-/// <summary>
-/// Класс Bug описывает жизненный цикл бага как конечный автомат (WorkFlow)
-/// с помощью библиотеки Stateless.
-/// 
-/// Граф переходов:
-///   Open      --[Assign]-->   Assigned
-///   Open      --[Reject]-->   Rejected
-///   Assigned  --[StartWork]--> InProgress
-///   Assigned  --[Reject]-->   Rejected
-///   InProgress --[Fix]-->     Fixed
-///   Fixed     --[Verify]-->   Verified
-///   Fixed     --[Reopen]-->   InProgress
-///   Verified  --[Close]-->    Closed
-///   Verified  --[Reopen]-->   InProgress
-///   Closed    --[Reopen]-->   Open
-///   Rejected  --[Reopen]-->   Open
-/// </summary>
+
 public class Bug
 {
     private readonly StateMachine<State, Trigger> _machine;
@@ -55,7 +34,7 @@ public class Bug
     public State CurrentState => _machine.State;
     public string Title => _title;
 
-    public Bug(string title, State initialState = State.Open)
+    public Bug(string title, State initialState = State.NewDefect)
     {
         _title = title;
         _machine = new StateMachine<State, Trigger>(initialState);
@@ -64,46 +43,41 @@ public class Bug
 
     private void ConfigureStateMachine()
     {
-        _machine.Configure(State.Open)
-            .Permit(Trigger.Assign, State.Assigned)
-            .Permit(Trigger.Reject, State.Rejected)
-            .OnEntry(() => Console.WriteLine($"[{_title}] Баг открыт."));
+        _machine.Configure(State.NewDefect)
+            .Permit(Trigger.StartTriaging, State.Triaging)
+            .OnEntry(() => Console.WriteLine($"[{_title}] Новый дефект зарегистрирован."));
 
-        _machine.Configure(State.Assigned)
-            .Permit(Trigger.StartWork, State.InProgress)
-            .Permit(Trigger.Reject, State.Rejected)
-            .OnEntry(() => Console.WriteLine($"[{_title}] Баг назначен исполнителю."));
+        _machine.Configure(State.Triaging)
+            .Permit(Trigger.SendToFix, State.Fixing)
+            .Permit(Trigger.NotDefect, State.Closed)
+            .Permit(Trigger.NotReproducible, State.Closed)
+            .Permit(Trigger.Duplicate, State.Closed)
+            .PermitReentry(Trigger.NeedMoreInfo)
+            .OnEntry(() => Console.WriteLine($"[{_title}] Разбор дефекта..."));
 
-        _machine.Configure(State.InProgress)
-            .Permit(Trigger.Fix, State.Fixed)
-            .OnEntry(() => Console.WriteLine($"[{_title}] Баг в работе."));
+        _machine.Configure(State.Fixing)
+            .Permit(Trigger.ProblemSolved, State.Closed)
+            .Permit(Trigger.ProblemNotSolved, State.Reopened)
+            .OnEntry(() => Console.WriteLine($"[{_title}] Исправление..."));
 
-        _machine.Configure(State.Fixed)
-            .Permit(Trigger.Verify, State.Verified)
-            .Permit(Trigger.Reopen, State.InProgress)
-            .OnEntry(() => Console.WriteLine($"[{_title}] Баг исправлен, ожидает проверки."));
-
-        _machine.Configure(State.Verified)
-            .Permit(Trigger.Close, State.Closed)
-            .Permit(Trigger.Reopen, State.InProgress)
-            .OnEntry(() => Console.WriteLine($"[{_title}] Исправление подтверждено."));
+        _machine.Configure(State.Reopened)
+            .Permit(Trigger.ReturnToTriaging, State.Triaging)
+            .OnEntry(() => Console.WriteLine($"[{_title}] Переоткрыт — возврат на разбор."));
 
         _machine.Configure(State.Closed)
-            .Permit(Trigger.Reopen, State.Open)
-            .OnEntry(() => Console.WriteLine($"[{_title}] Баг закрыт."));
-
-        _machine.Configure(State.Rejected)
-            .Permit(Trigger.Reopen, State.Open)
-            .OnEntry(() => Console.WriteLine($"[{_title}] Баг отклонён."));
+            .Permit(Trigger.ReturnToTriaging, State.Triaging)
+            .OnEntry(() => Console.WriteLine($"[{_title}] Закрыт."));
     }
 
-    public void Assign()    => _machine.Fire(Trigger.Assign);
-    public void StartWork() => _machine.Fire(Trigger.StartWork);
-    public void Fix()       => _machine.Fire(Trigger.Fix);
-    public void Verify()    => _machine.Fire(Trigger.Verify);
-    public void Close()     => _machine.Fire(Trigger.Close);
-    public void Reopen()    => _machine.Fire(Trigger.Reopen);
-    public void Reject()    => _machine.Fire(Trigger.Reject);
+    public void StartTriaging()    => _machine.Fire(Trigger.StartTriaging);
+    public void SendToFix()        => _machine.Fire(Trigger.SendToFix);
+    public void NotDefect()        => _machine.Fire(Trigger.NotDefect);
+    public void NotReproducible()  => _machine.Fire(Trigger.NotReproducible);
+    public void Duplicate()        => _machine.Fire(Trigger.Duplicate);
+    public void NeedMoreInfo()     => _machine.Fire(Trigger.NeedMoreInfo);
+    public void ProblemSolved()    => _machine.Fire(Trigger.ProblemSolved);
+    public void ProblemNotSolved() => _machine.Fire(Trigger.ProblemNotSolved);
+    public void ReturnToTriaging() => _machine.Fire(Trigger.ReturnToTriaging);
 
     public bool CanFire(Trigger trigger) => _machine.CanFire(trigger);
 
@@ -113,59 +87,52 @@ public class Bug
         $"Bug '{_title}': состояние = {CurrentState}";
 }
 
-/// <summary>
-/// Точка входа — демонстрация работы автомата
-/// </summary>
 class Program
 {
     static void Main()
     {
         Console.WriteLine("=== Демонстрация WorkFlow бага ===\n");
 
-        // Полный жизненный цикл: Open -> Assigned -> InProgress -> Fixed -> Verified -> Closed
-        var bug1 = new Bug("BUG-001: Ошибка при входе");
+
+        Console.WriteLine("--- Сценарий 1: успешное исправление ---");
+        var bug1 = new Bug("BUG-001: Краш при авторизации");
         Console.WriteLine(bug1);
-        bug1.Assign();
-        bug1.StartWork();
-        bug1.Fix();
-        bug1.Verify();
-        bug1.Close();
+        bug1.StartTriaging();
+        bug1.SendToFix();
+        bug1.ProblemSolved();
         Console.WriteLine(bug1);
 
         Console.WriteLine();
 
-        // Сценарий с переоткрытием
-        var bug2 = new Bug("BUG-002: Падение при загрузке файла");
-        Console.WriteLine(bug2);
-        bug2.Assign();
-        bug2.StartWork();
-        bug2.Fix();
-        bug2.Verify();
-        bug2.Reopen();  // Верификатор нашёл проблему — возврат в работу
-        bug2.Fix();
-        bug2.Verify();
-        bug2.Close();
+        Console.WriteLine("--- Сценарий 2: не дефект ---");
+        var bug2 = new Bug("BUG-002: Кнопка не того цвета");
+        bug2.StartTriaging();
+        bug2.NotDefect();
         Console.WriteLine(bug2);
 
         Console.WriteLine();
 
-        // Сценарий с отклонением
-        var bug3 = new Bug("BUG-003: Неверное поведение кнопки");
-        Console.WriteLine(bug3);
-        bug3.Reject();
-        Console.WriteLine(bug3);
-        bug3.Reopen();  // Пересмотрели — всё же баг
-        bug3.Assign();
-        bug3.StartWork();
-        bug3.Fix();
-        bug3.Verify();
-        bug3.Close();
+
+        Console.WriteLine("--- Сценарий 3: переоткрытие после неудачного исправления ---");
+        var bug3 = new Bug("BUG-003: Утечка памяти");
+        bug3.StartTriaging();
+        bug3.NeedMoreInfo();
+        bug3.SendToFix();
+        bug3.ProblemNotSolved();
+        bug3.ReturnToTriaging();
+        bug3.SendToFix();
+        bug3.ProblemSolved();
         Console.WriteLine(bug3);
 
         Console.WriteLine();
-        Console.WriteLine("=== Разрешённые переходы для нового бага ===");
-        var bug4 = new Bug("BUG-004");
-        foreach (var t in bug4.PermittedTriggers)
-            Console.WriteLine($"  -> {t}");
+
+        Console.WriteLine("--- Сценарий 4: возврат из закрытого ---");
+        var bug4 = new Bug("BUG-004: Дублирующийся баг");
+        bug4.StartTriaging();
+        bug4.Duplicate();
+        bug4.ReturnToTriaging();
+        bug4.SendToFix();
+        bug4.ProblemSolved();
+        Console.WriteLine(bug4);
     }
 }
