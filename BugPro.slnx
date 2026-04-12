@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BugTests/BugTests.csproj" />
+  <Project Path="lab04/BugPro.csproj" />
+</Solution>
