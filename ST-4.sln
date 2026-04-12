@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BugPro", "..\..\..\source\repos\BugProSolution\BugPro\BugPro.csproj", "{C3448F4C-DB8C-2FB1-425C-F76715508788}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BugPro", "BugPro\BugPro.csproj", "{C3448F4C-DB8C-2FB1-425C-F76715508788}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BugTests", "..\..\..\source\repos\BugProSolution\BugTests\BugTests.csproj", "{91A36DCC-AF9B-AF1B-A374-ADA3C97BF615}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BugTests", "BugTests\BugTests.csproj", "{91A36DCC-AF9B-AF1B-A374-ADA3C97BF615}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
