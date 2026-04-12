@@ -1,0 +1,17 @@
+D:\6 semester, LR\MIPIS\Lab4\BugPro\bin\Debug\net6.0\BugPro.exe
+D:\6 semester, LR\MIPIS\Lab4\BugPro\bin\Debug\net6.0\BugPro.deps.json
+D:\6 semester, LR\MIPIS\Lab4\BugPro\bin\Debug\net6.0\BugPro.runtimeconfig.json
+D:\6 semester, LR\MIPIS\Lab4\BugPro\bin\Debug\net6.0\BugPro.dll
+D:\6 semester, LR\MIPIS\Lab4\BugPro\bin\Debug\net6.0\BugPro.pdb
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.csproj.AssemblyReference.cache
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.GeneratedMSBuildEditorConfig.editorconfig
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.AssemblyInfoInputs.cache
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.AssemblyInfo.cs
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.csproj.CoreCompileInputs.cache
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.dll
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\refint\BugPro.dll
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.pdb
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.genruntimeconfig.cache
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\ref\BugPro.dll
+D:\6 semester, LR\MIPIS\Lab4\BugPro\bin\Debug\net6.0\Stateless.dll
+D:\6 semester, LR\MIPIS\Lab4\BugPro\obj\Debug\net6.0\BugPro.csproj.CopyComplete
