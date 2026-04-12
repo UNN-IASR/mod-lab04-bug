@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "T+ilvHtYPvA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\user\\Desktop\\webbb\\1\\mod-lab04-bug\\BugPro\\BugPro.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\user\\.nuget\\packages\\stateless\\5.20.1\\stateless.5.20.1.nupkg.sha512"
+  ],
+  "logs": []
+}
