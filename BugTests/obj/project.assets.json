@@ -1,7 +1,7 @@
 {
   "version": 3,
   "targets": {
-    "net5.0": {
+    "net9.0": {
       "coverlet.collector/3.0.2": {
         "type": "package",
         "build": {
@@ -633,10 +633,10 @@
       "Stateless/5.13.0": {
         "type": "package",
         "compile": {
-          "lib/net5.0/Stateless.dll": {}
+          "lib/net6.0/Stateless.dll": {}
         },
         "runtime": {
-          "lib/net5.0/Stateless.dll": {}
+          "lib/net6.0/Stateless.dll": {}
         }
       },
       "System.AppContext/4.3.0": {
@@ -1672,7 +1672,7 @@
       },
       "BugPro/1.0.0": {
         "type": "project",
-        "framework": ".NETCoreApp,Version=v5.0",
+        "framework": ".NETCoreApp,Version=v9.0",
         "dependencies": {
           "Stateless": "5.13.0"
         },
@@ -6159,7 +6159,7 @@
     }
   },
   "projectFileDependencyGroups": {
-    "net5.0": [
+    "net9.0": [
       "BugPro >= 1.0.0",
       "MSTest.TestAdapter >= 2.2.3",
       "MSTest.TestFramework >= 2.2.3",
@@ -6189,15 +6189,15 @@
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
-        "net5.0"
+        "net9.0"
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
-        "net5.0": {
-          "targetAlias": "net5.0",
+        "net9.0": {
+          "targetAlias": "net9.0",
           "projectReferences": {
             "C:\\Users\\Alexander\\Documents\\GitHub\\mod-lab04-bug\\BugPro\\BugPro.csproj": {
               "projectPath": "C:\\Users\\Alexander\\Documents\\GitHub\\mod-lab04-bug\\BugPro\\BugPro.csproj"
@@ -6212,8 +6212,8 @@
       }
     },
     "frameworks": {
-      "net5.0": {
-        "targetAlias": "net5.0",
+      "net9.0": {
+        "targetAlias": "net9.0",
         "dependencies": {
           "MSTest.TestAdapter": {
             "target": "Package",
