@@ -18,11 +18,16 @@ jobs:
       with:
         dotnet-version: 8.0.x
 
-    - name: Restore dependencies
-      run: dotnet restore
+    - name: Install .NET 8 runtime
+      run: |
+        dotnet --list-runtimes
+        dotnet --list-sdks
 
-    - name: Build
-      run: dotnet build --no-restore
+    - name: Restore dependencies
+      run: dotnet restore ST-4.sln
+
+    - name: Build solution
+      run: dotnet build ST-4.sln --no-restore --configuration Release
 
     - name: Run tests
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test ST-4.sln --no-build --configuration Release --verbosity normal
