@@ -1,137 +1,168 @@
+
+using System;
 using Stateless;
+#nullable enable
 
 namespace BugPro
 {
     public enum State
     {
-        New,                
-        Triage,              
-        NoTime,             
-        SeparateSolution,    
-        AnotherProduct,      
-        NeedMoreInfo,       
-        Fixing,              
-        Verification,       
-        Closed,              
-        Reopened          
+        New,
+        Analysis,
+        Fixing,
+        Testing,
+        Closed
     }
 
     public enum Trigger
     {
         Analyze,
-        NoTimeNow,
-        NeedSeparateSolution,
-        ProblemAnotherProduct,
-        AskMoreInfo,
-        StartFix,
-        Verify,
-        Accept,
-        Reject,
-        CloseAsNotDefect,
-        CloseAsWontFix,
         CloseAsDuplicate,
+        CloseAsNotDefect,
         CloseAsNotReproducible,
-        AssignToFix,
+        CloseAsNoTime,
+        CloseAsNeedSeparateSolution,
+        CloseAsProblemOtherProduct,
+        CloseAsNeedMoreInfo,
+        CloseAsWontFix,
+        StartFix,
+        AssignToDeveloper,
+        AssignToTester,
+        AssignToProductTeam,
+        FixCompleted,
+        TestPassed,
+        TestFailed,
         Reopen
+    }
+
+    public enum ResolutionType
+    {
+        None,
+        Duplicate,
+        NotDefect,
+        NotReproducible,
+        NoTime,
+        NeedSeparateSolution,
+        ProblemOtherProduct,
+        NeedMoreInfo,
+        WontFix,
+        Fixed
     }
 
     public class Bug
     {
         private readonly StateMachine<State, Trigger> _machine;
-        private State _state;
 
         public State CurrentState => _machine.State;
-        public string CloseReason { get; private set; } = string.Empty;
+        public string? Assignee { get; private set; }
+        public ResolutionType Resolution { get; private set; }
 
         public Bug()
         {
             _machine = new StateMachine<State, Trigger>(State.New);
-            Configure();
-        }
 
-        private void Configure()
-        {
             _machine.Configure(State.New)
-                .Permit(Trigger.Analyze, State.Triage);
+                .Permit(Trigger.Analyze, State.Analysis);
 
-            _machine.Configure(State.Triage)
-                .Permit(Trigger.NoTimeNow, State.NoTime)
-                .Permit(Trigger.NeedSeparateSolution, State.SeparateSolution)
-                .Permit(Trigger.ProblemAnotherProduct, State.AnotherProduct)
-                .Permit(Trigger.AskMoreInfo, State.NeedMoreInfo)
-                .Permit(Trigger.StartFix, State.Fixing);
-
-            ConfigureClosingFrom(State.NoTime, Trigger.CloseAsWontFix, "WontFix - Нет времени");
-            ConfigureClosingFrom(State.SeparateSolution, Trigger.CloseAsDuplicate, "Duplicate - Нужно отдельное решение");
-            ConfigureClosingFrom(State.AnotherProduct, Trigger.CloseAsNotDefect, "NotDefect - Проблема другого продукта");
-            ConfigureClosingFrom(State.NeedMoreInfo, Trigger.CloseAsNotReproducible, "NotReproducible - Нужно больше информации");
+            _machine.Configure(State.Analysis)
+                .OnEntry(() => { Assignee = null; Resolution = ResolutionType.None; })
+                .Permit(Trigger.StartFix, State.Fixing)
+                .Permit(Trigger.CloseAsDuplicate, State.Closed)
+                .Permit(Trigger.CloseAsNotDefect, State.Closed)
+                .Permit(Trigger.CloseAsNotReproducible, State.Closed)
+                .Permit(Trigger.CloseAsNoTime, State.Closed)
+                .Permit(Trigger.CloseAsNeedSeparateSolution, State.Closed)
+                .Permit(Trigger.CloseAsProblemOtherProduct, State.Closed)
+                .Permit(Trigger.CloseAsNeedMoreInfo, State.Closed)
+                .Permit(Trigger.CloseAsWontFix, State.Closed);
 
             _machine.Configure(State.Fixing)
-                .Permit(Trigger.Verify, State.Verification);
+                .OnEntry(() => { Assignee = null; })
+                .InternalTransition(Trigger.AssignToDeveloper, () => Assignee = "Developer")
+                .InternalTransition(Trigger.AssignToTester, () => Assignee = "Tester")
+                .InternalTransition(Trigger.AssignToProductTeam, () => Assignee = "ProductTeam")
+                .Permit(Trigger.FixCompleted, State.Testing)
+                .Permit(Trigger.CloseAsDuplicate, State.Closed)
+                .Permit(Trigger.CloseAsNotDefect, State.Closed)
+                .Permit(Trigger.CloseAsNotReproducible, State.Closed)
+                .Permit(Trigger.CloseAsNoTime, State.Closed)
+                .Permit(Trigger.CloseAsNeedSeparateSolution, State.Closed)
+                .Permit(Trigger.CloseAsProblemOtherProduct, State.Closed)
+                .Permit(Trigger.CloseAsNeedMoreInfo, State.Closed)
+                .Permit(Trigger.CloseAsWontFix, State.Closed);
 
-            _machine.Configure(State.Verification)
-                .Permit(Trigger.Accept, State.Closed)
-                .Permit(Trigger.Reject, State.Reopened);
+            _machine.Configure(State.Testing)
+                .Permit(Trigger.TestPassed, State.Closed)
+                .Permit(Trigger.TestFailed, State.Fixing);
 
             _machine.Configure(State.Closed)
-                .OnEntryFrom(Trigger.Accept, () => CloseReason = "Fixed - Исправлено успешно");
-
-            _machine.Configure(State.Reopened)
-                .Permit(Trigger.AssignToFix, State.Fixing);
-
-            _machine.Configure(State.Closed)
-                .Permit(Trigger.Reopen, State.Reopened);
+                .Permit(Trigger.Reopen, State.Analysis);
         }
 
-        private void ConfigureClosingFrom(State from, Trigger trigger, string reason)
-        {
-            _machine.Configure(from)
-                .Permit(trigger, State.Closed);
-            _machine.Configure(State.Closed)
-                .OnEntryFrom(trigger, () => CloseReason = reason);
-        }
         public void Analyze() => _machine.Fire(Trigger.Analyze);
-        public void NoTimeNow() => _machine.Fire(Trigger.NoTimeNow);
-        public void NeedSeparateSolution() => _machine.Fire(Trigger.NeedSeparateSolution);
-        public void ProblemAnotherProduct() => _machine.Fire(Trigger.ProblemAnotherProduct);
-        public void AskMoreInfo() => _machine.Fire(Trigger.AskMoreInfo);
         public void StartFix() => _machine.Fire(Trigger.StartFix);
-        public void Verify() => _machine.Fire(Trigger.Verify);
-        public void Accept() => _machine.Fire(Trigger.Accept);
-        public void Reject() => _machine.Fire(Trigger.Reject);
-        public void CloseAsNotDefect() => _machine.Fire(Trigger.CloseAsNotDefect);
-        public void CloseAsWontFix() => _machine.Fire(Trigger.CloseAsWontFix);
-        public void CloseAsDuplicate() => _machine.Fire(Trigger.CloseAsDuplicate);
-        public void CloseAsNotReproducible() => _machine.Fire(Trigger.CloseAsNotReproducible);
-        public void AssignToFix() => _machine.Fire(Trigger.AssignToFix);
+        public void AssignToDeveloper() => _machine.Fire(Trigger.AssignToDeveloper);
+        public void AssignToTester() => _machine.Fire(Trigger.AssignToTester);
+        public void AssignToProductTeam() => _machine.Fire(Trigger.AssignToProductTeam);
+        public void FixCompleted() => _machine.Fire(Trigger.FixCompleted);
+        public void TestPassed() { Resolution = ResolutionType.Fixed; _machine.Fire(Trigger.TestPassed); }
+        public void TestFailed() => _machine.Fire(Trigger.TestFailed);
         public void Reopen() => _machine.Fire(Trigger.Reopen);
-        public static void Main()
+
+        public void CloseAsDuplicate() => CloseWithResolution(Trigger.CloseAsDuplicate, ResolutionType.Duplicate);
+        public void CloseAsNotDefect() => CloseWithResolution(Trigger.CloseAsNotDefect, ResolutionType.NotDefect);
+        public void CloseAsNotReproducible() => CloseWithResolution(Trigger.CloseAsNotReproducible, ResolutionType.NotReproducible);
+        public void CloseAsNoTime() => CloseWithResolution(Trigger.CloseAsNoTime, ResolutionType.NoTime);
+        public void CloseAsNeedSeparateSolution() => CloseWithResolution(Trigger.CloseAsNeedSeparateSolution, ResolutionType.NeedSeparateSolution);
+        public void CloseAsProblemOtherProduct() => CloseWithResolution(Trigger.CloseAsProblemOtherProduct, ResolutionType.ProblemOtherProduct);
+        public void CloseAsNeedMoreInfo() => CloseWithResolution(Trigger.CloseAsNeedMoreInfo, ResolutionType.NeedMoreInfo);
+        public void CloseAsWontFix() => CloseWithResolution(Trigger.CloseAsWontFix, ResolutionType.WontFix);
+
+        private void CloseWithResolution(Trigger trigger, ResolutionType resolution)
+        {
+            Resolution = resolution;
+            _machine.Fire(trigger);
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
         {
             var bug = new Bug();
-            Console.WriteLine($"Начальное состояние: {bug.CurrentState}");
+            Console.WriteLine($"Initial state: {bug.CurrentState}, Assignee: {bug.Assignee ?? "null"}, Resolution: {bug.Resolution}");
 
             bug.Analyze();
-            Console.WriteLine($"После Analyze: {bug.CurrentState}");
+            Console.WriteLine($"After Analyze: {bug.CurrentState}");
 
             bug.StartFix();
-            Console.WriteLine($"После StartFix: {bug.CurrentState}");
+            Console.WriteLine($"After StartFix: {bug.CurrentState}");
 
-            bug.Verify();
-            Console.WriteLine($"После Verify: {bug.CurrentState}");
+            bug.AssignToDeveloper();
+            Console.WriteLine($"After AssignToDeveloper: Assignee={bug.Assignee}");
 
-            bug.Reject();   
-            Console.WriteLine($"После Reject: {bug.CurrentState}");
+            bug.FixCompleted();
+            Console.WriteLine($"After FixCompleted: {bug.CurrentState}");
 
-            bug.AssignToFix();
-            Console.WriteLine($"После AssignToFix: {bug.CurrentState}");
+            bug.TestPassed();
+            Console.WriteLine($"After TestPassed: {bug.CurrentState}, Resolution={bug.Resolution}");
 
-            bug.Verify();
-            Console.WriteLine($"После Verify (повторно): {bug.CurrentState}");
+            bug.Reopen();
+            Console.WriteLine($"After Reopen: {bug.CurrentState}, Resolution={bug.Resolution} (should be None)");
 
-            bug.Accept();   
-            Console.WriteLine($"После Accept: {bug.CurrentState}, Причина: {bug.CloseReason}");
+            bug.CloseAsDuplicate();
+            Console.WriteLine($"After CloseAsDuplicate: {bug.CurrentState}, Resolution={bug.Resolution}");
 
-            Console.WriteLine("Жизненный цикл бага завершён.");
+            try
+            {
+                bug.Analyze(); // должен вызвать исключение
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine($"Expected error: {ex.Message}");
+            }
+
+            Console.WriteLine("Done.");
         }
     }
 }

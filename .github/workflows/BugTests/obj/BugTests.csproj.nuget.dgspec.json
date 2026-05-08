@@ -127,19 +127,19 @@
           "dependencies": {
             "MSTest.TestAdapter": {
               "target": "Package",
-              "version": "[3.2.0, )"
+              "version": "[3.1.1, )"
             },
             "MSTest.TestFramework": {
               "target": "Package",
-              "version": "[3.2.0, )"
+              "version": "[3.1.1, )"
             },
             "Microsoft.NET.Test.Sdk": {
               "target": "Package",
-              "version": "[17.9.0, )"
+              "version": "[17.8.0, )"
             },
-            "Stateless": {
+            "coverlet.collector": {
               "target": "Package",
-              "version": "[5.13.0, )"
+              "version": "[6.0.0, )"
             }
           },
           "imports": [

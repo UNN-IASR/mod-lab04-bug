@@ -57,11 +57,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\Владислав\\Desktop\\програм\\Информационные системы\\лаба 4\\mod-lab04-bug\\.github\\workflows\\BugPro\\BugPro.csproj",
+      "projectUniqueName": "C:\\Users\\Владислав\\Desktop\\програм\\Информационные системы\\лаба 4\\mod-lab04-bug\\.github\\workflows\\BugPro\\BugPro.csproj",
       "projectName": "BugPro",
-      "projectPath": "c:\\Users\\Владислав\\Desktop\\програм\\Информационные системы\\лаба 4\\mod-lab04-bug\\.github\\workflows\\BugPro\\BugPro.csproj",
+      "projectPath": "C:\\Users\\Владислав\\Desktop\\програм\\Информационные системы\\лаба 4\\mod-lab04-bug\\.github\\workflows\\BugPro\\BugPro.csproj",
       "packagesPath": "C:\\Users\\Владислав\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\Владислав\\Desktop\\програм\\Информационные системы\\лаба 4\\mod-lab04-bug\\.github\\workflows\\BugPro\\obj\\",
+      "outputPath": "C:\\Users\\Владислав\\Desktop\\програм\\Информационные системы\\лаба 4\\mod-lab04-bug\\.github\\workflows\\BugPro\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

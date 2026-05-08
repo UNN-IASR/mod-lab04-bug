@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BugPro")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+65a86d346772f1c2e42d8a81fae9ec00f121e5c8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d423ef4c57abef156d94e10ab6c39c1d6ba79ca6")]
 [assembly: System.Reflection.AssemblyProductAttribute("BugPro")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BugPro")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

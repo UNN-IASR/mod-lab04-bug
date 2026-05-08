@@ -4,3 +4,15 @@ c:\Users\Владислав\Desktop\програм\Информационные 
 c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.AssemblyInfo.cs
 c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.csproj.CoreCompileInputs.cache
 c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.sourcelink.json
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\bin\Debug\net9.0\BugPro.exe
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\bin\Debug\net9.0\BugPro.deps.json
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\bin\Debug\net9.0\BugPro.runtimeconfig.json
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\bin\Debug\net9.0\BugPro.dll
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\bin\Debug\net9.0\BugPro.pdb
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\bin\Debug\net9.0\Stateless.dll
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.csproj.Up2Date
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.dll
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\refint\BugPro.dll
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.pdb
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.genruntimeconfig.cache
+C:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\ref\BugPro.dll
