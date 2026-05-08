@@ -1716,11 +1716,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User\\Downloads\\mod-lab04-bug\\bugtests\\bugtests.csproj",
+      "projectUniqueName": "C:\\Users\\User\\Desktop\\УЧЕЕЕБА\\labigit\\mod-lab04-bug\\bugtests\\bugtests.csproj",
       "projectName": "bugtests",
-      "projectPath": "C:\\Users\\User\\Downloads\\mod-lab04-bug\\bugtests\\bugtests.csproj",
+      "projectPath": "C:\\Users\\User\\Desktop\\УЧЕЕЕБА\\labigit\\mod-lab04-bug\\bugtests\\bugtests.csproj",
       "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User\\Downloads\\mod-lab04-bug\\bugtests\\obj\\",
+      "outputPath": "C:\\Users\\User\\Desktop\\УЧЕЕЕБА\\labigit\\mod-lab04-bug\\bugtests\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -1737,8 +1737,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\Users\\User\\Downloads\\mod-lab04-bug\\bugpro\\bugpro.csproj": {
-              "projectPath": "C:\\Users\\User\\Downloads\\mod-lab04-bug\\bugpro\\bugpro.csproj"
+            "C:\\Users\\User\\Desktop\\УЧЕЕЕБА\\labigit\\mod-lab04-bug\\bugpro\\bugpro.csproj": {
+              "projectPath": "C:\\Users\\User\\Desktop\\УЧЕЕЕБА\\labigit\\mod-lab04-bug\\bugpro\\bugpro.csproj"
             }
           }
         }
