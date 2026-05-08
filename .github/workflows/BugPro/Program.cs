@@ -2,108 +2,136 @@ using Stateless;
 
 namespace BugPro
 {
-    public enum BugState
+    public enum State
     {
-        New,
-        Triaged,
-        InProgress,
-        Resolved,
-        Verified,
-        Closed,
-        Rejected,
-        NeedMoreInfo
+        New,                
+        Triage,              
+        NoTime,             
+        SeparateSolution,    
+        AnotherProduct,      
+        NeedMoreInfo,       
+        Fixing,              
+        Verification,       
+        Closed,              
+        Reopened          
     }
 
-    public enum BugTrigger
+    public enum Trigger
     {
-        Triage,
-        StartWork,
-        Fix,
+        Analyze,
+        NoTimeNow,
+        NeedSeparateSolution,
+        ProblemAnotherProduct,
+        AskMoreInfo,
+        StartFix,
         Verify,
-        Close,
-        Reopen,
+        Accept,
         Reject,
-        NeedMoreInfo,
-        ProvideInfo
+        CloseAsNotDefect,
+        CloseAsWontFix,
+        CloseAsDuplicate,
+        CloseAsNotReproducible,
+        AssignToFix,
+        Reopen
     }
 
     public class Bug
     {
-        private readonly StateMachine<BugState, BugTrigger> _machine;
+        private readonly StateMachine<State, Trigger> _machine;
+        private State _state;
 
-        public BugState State => _machine.State;
+        public State CurrentState => _machine.State;
+        public string CloseReason { get; private set; } = string.Empty;
 
         public Bug()
         {
-            _machine = new StateMachine<BugState, BugTrigger>(BugState.New);
-
-            _machine.Configure(BugState.New)
-                .Permit(BugTrigger.Triage, BugState.Triaged);
-
-            _machine.Configure(BugState.Triaged)
-                .Permit(BugTrigger.StartWork, BugState.InProgress)
-                .Permit(BugTrigger.NeedMoreInfo, BugState.NeedMoreInfo)
-                .Permit(BugTrigger.Reject, BugState.Rejected);
-
-            _machine.Configure(BugState.NeedMoreInfo)
-                .Permit(BugTrigger.ProvideInfo, BugState.Triaged)
-                .Permit(BugTrigger.Reject, BugState.Rejected);
-
-            _machine.Configure(BugState.InProgress)
-                .Permit(BugTrigger.Fix, BugState.Resolved);
-
-            _machine.Configure(BugState.Resolved)
-                .Permit(BugTrigger.Verify, BugState.Verified)
-                .Permit(BugTrigger.Reopen, BugState.InProgress);
-
-            _machine.Configure(BugState.Verified)
-                .Permit(BugTrigger.Close, BugState.Closed)
-                .Permit(BugTrigger.Reopen, BugState.InProgress);
-
-            _machine.Configure(BugState.Closed)
-                .Permit(BugTrigger.Reopen, BugState.InProgress);
-
-            _machine.Configure(BugState.Rejected)
-                .Permit(BugTrigger.Reopen, BugState.InProgress);
+            _machine = new StateMachine<State, Trigger>(State.New);
+            Configure();
         }
 
-        public void Triage() => _machine.Fire(BugTrigger.Triage);
-        public void StartWork() => _machine.Fire(BugTrigger.StartWork);
-        public void Fix() => _machine.Fire(BugTrigger.Fix);
-        public void Verify() => _machine.Fire(BugTrigger.Verify);
-        public void Close() => _machine.Fire(BugTrigger.Close);
-        public void Reopen() => _machine.Fire(BugTrigger.Reopen);
-        public void Reject() => _machine.Fire(BugTrigger.Reject);
-        public void NeedMoreInfo() => _machine.Fire(BugTrigger.NeedMoreInfo);
-        public void ProvideInfo() => _machine.Fire(BugTrigger.ProvideInfo);
-    }
+        private void Configure()
+        {
+            _machine.Configure(State.New)
+                .Permit(Trigger.Analyze, State.Triage);
 
-    class Program
-    {
-        static void Main(string[] args)
+            _machine.Configure(State.Triage)
+                .Permit(Trigger.NoTimeNow, State.NoTime)
+                .Permit(Trigger.NeedSeparateSolution, State.SeparateSolution)
+                .Permit(Trigger.ProblemAnotherProduct, State.AnotherProduct)
+                .Permit(Trigger.AskMoreInfo, State.NeedMoreInfo)
+                .Permit(Trigger.StartFix, State.Fixing);
+
+            ConfigureClosingFrom(State.NoTime, Trigger.CloseAsWontFix, "WontFix - Нет времени");
+            ConfigureClosingFrom(State.SeparateSolution, Trigger.CloseAsDuplicate, "Duplicate - Нужно отдельное решение");
+            ConfigureClosingFrom(State.AnotherProduct, Trigger.CloseAsNotDefect, "NotDefect - Проблема другого продукта");
+            ConfigureClosingFrom(State.NeedMoreInfo, Trigger.CloseAsNotReproducible, "NotReproducible - Нужно больше информации");
+
+            _machine.Configure(State.Fixing)
+                .Permit(Trigger.Verify, State.Verification);
+
+            _machine.Configure(State.Verification)
+                .Permit(Trigger.Accept, State.Closed)
+                .Permit(Trigger.Reject, State.Reopened);
+
+            _machine.Configure(State.Closed)
+                .OnEntryFrom(Trigger.Accept, () => CloseReason = "Fixed - Исправлено успешно");
+
+            _machine.Configure(State.Reopened)
+                .Permit(Trigger.AssignToFix, State.Fixing);
+
+            _machine.Configure(State.Closed)
+                .Permit(Trigger.Reopen, State.Reopened);
+        }
+
+        private void ConfigureClosingFrom(State from, Trigger trigger, string reason)
+        {
+            _machine.Configure(from)
+                .Permit(trigger, State.Closed);
+            _machine.Configure(State.Closed)
+                .OnEntryFrom(trigger, () => CloseReason = reason);
+        }
+        public void Analyze() => _machine.Fire(Trigger.Analyze);
+        public void NoTimeNow() => _machine.Fire(Trigger.NoTimeNow);
+        public void NeedSeparateSolution() => _machine.Fire(Trigger.NeedSeparateSolution);
+        public void ProblemAnotherProduct() => _machine.Fire(Trigger.ProblemAnotherProduct);
+        public void AskMoreInfo() => _machine.Fire(Trigger.AskMoreInfo);
+        public void StartFix() => _machine.Fire(Trigger.StartFix);
+        public void Verify() => _machine.Fire(Trigger.Verify);
+        public void Accept() => _machine.Fire(Trigger.Accept);
+        public void Reject() => _machine.Fire(Trigger.Reject);
+        public void CloseAsNotDefect() => _machine.Fire(Trigger.CloseAsNotDefect);
+        public void CloseAsWontFix() => _machine.Fire(Trigger.CloseAsWontFix);
+        public void CloseAsDuplicate() => _machine.Fire(Trigger.CloseAsDuplicate);
+        public void CloseAsNotReproducible() => _machine.Fire(Trigger.CloseAsNotReproducible);
+        public void AssignToFix() => _machine.Fire(Trigger.AssignToFix);
+        public void Reopen() => _machine.Fire(Trigger.Reopen);
+        public static void Main()
         {
             var bug = new Bug();
-            Console.WriteLine($"Начальное состояние: {bug.State}");
+            Console.WriteLine($"Начальное состояние: {bug.CurrentState}");
 
-            bug.Triage();
-            Console.WriteLine($"После разбора: {bug.State}");
+            bug.Analyze();
+            Console.WriteLine($"После Analyze: {bug.CurrentState}");
 
-            bug.StartWork();
-            Console.WriteLine($"После старта работы: {bug.State}");
-
-            bug.Fix();
-            Console.WriteLine($"После исправления: {bug.State}");
+            bug.StartFix();
+            Console.WriteLine($"После StartFix: {bug.CurrentState}");
 
             bug.Verify();
-            Console.WriteLine($"После проверки: {bug.State}");
+            Console.WriteLine($"После Verify: {bug.CurrentState}");
 
-            bug.Close();
-            Console.WriteLine($"После закрытия: {bug.State}");
+            bug.Reject();   
+            Console.WriteLine($"После Reject: {bug.CurrentState}");
 
-            bug.Reopen();
-            Console.WriteLine($"После переоткрытия: {bug.State}");
+            bug.AssignToFix();
+            Console.WriteLine($"После AssignToFix: {bug.CurrentState}");
 
-            Console.WriteLine("Демонстрация работы с багом завершена.");
+            bug.Verify();
+            Console.WriteLine($"После Verify (повторно): {bug.CurrentState}");
+
+            bug.Accept();   
+            Console.WriteLine($"После Accept: {bug.CurrentState}, Причина: {bug.CloseReason}");
+
+            Console.WriteLine("Жизненный цикл бага завершён.");
         }
     }
 }

@@ -1,6 +1,5 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using BugPro;
-using System;
 
 namespace BugTests
 {
@@ -8,119 +7,138 @@ namespace BugTests
     public class BugWorkflowTests
     {
         [TestMethod]
-        public void NewBug_StateIsNew()
+        public void NewBug_ShouldBeInNewState()
         {
             var bug = new Bug();
-            Assert.AreEqual(BugState.New, bug.State);
+            Assert.AreEqual(State.New, bug.CurrentState);
         }
 
         [TestMethod]
-        public void Triage_FromNew_TransitionsToTriaged()
+        public void Analyze_TransitionsToTriage()
         {
             var bug = new Bug();
-            bug.Triage();
-            Assert.AreEqual(BugState.Triaged, bug.State);
+            bug.Analyze();
+            Assert.AreEqual(State.Triage, bug.CurrentState);
         }
 
         [TestMethod]
-        public void StartWork_FromTriaged_TransitionsToInProgress()
+        public void Triage_NoTimeNow_TransitionsToNoTime()
         {
             var bug = new Bug();
-            bug.Triage();
-            bug.StartWork();
-            Assert.AreEqual(BugState.InProgress, bug.State);
+            bug.Analyze();
+            bug.NoTimeNow();
+            Assert.AreEqual(State.NoTime, bug.CurrentState);
         }
 
         [TestMethod]
-        public void NeedMoreInfo_FromTriaged_TransitionsToNeedMoreInfo()
+        public void FromNoTime_CloseAsWontFix_GoesToClosedWithReason()
         {
             var bug = new Bug();
-            bug.Triage();
-            bug.NeedMoreInfo();
-            Assert.AreEqual(BugState.NeedMoreInfo, bug.State);
+            bug.Analyze();
+            bug.NoTimeNow();
+            bug.CloseAsWontFix();
+            Assert.AreEqual(State.Closed, bug.CurrentState);
+            Assert.AreEqual("WontFix - Нет времени", bug.CloseReason);
         }
 
         [TestMethod]
-        public void ProvideInfo_FromNeedMoreInfo_TransitionsToTriaged()
+        public void Triage_StartFix_TransitionsToFixing()
         {
             var bug = new Bug();
-            bug.Triage();
-            bug.NeedMoreInfo();
-            bug.ProvideInfo();
-            Assert.AreEqual(BugState.Triaged, bug.State);
+            bug.Analyze();
+            bug.StartFix();
+            Assert.AreEqual(State.Fixing, bug.CurrentState);
         }
 
         [TestMethod]
-        public void Reject_FromTriaged_TransitionsToRejected()
+        public void Fixing_Verify_TransitionsToVerification()
         {
             var bug = new Bug();
-            bug.Triage();
+            bug.Analyze();
+            bug.StartFix();
+            bug.Verify();
+            Assert.AreEqual(State.Verification, bug.CurrentState);
+        }
+
+        [TestMethod]
+        public void Verification_Accept_GoesToClosedWithFixedReason()
+        {
+            var bug = new Bug();
+            bug.Analyze();
+            bug.StartFix();
+            bug.Verify();
+            bug.Accept();
+            Assert.AreEqual(State.Closed, bug.CurrentState);
+            Assert.AreEqual("Fixed - Исправлено успешно", bug.CloseReason);
+        }
+
+        [TestMethod]
+        public void Verification_Reject_GoesToReopened()
+        {
+            var bug = new Bug();
+            bug.Analyze();
+            bug.StartFix();
+            bug.Verify();
             bug.Reject();
-            Assert.AreEqual(BugState.Rejected, bug.State);
+            Assert.AreEqual(State.Reopened, bug.CurrentState);
         }
 
         [TestMethod]
-        public void Fix_FromInProgress_TransitionsToResolved()
+        public void Reopened_AssignToFix_GoesBackToFixing()
         {
             var bug = new Bug();
-            bug.Triage();
-            bug.StartWork();
-            bug.Fix();
-            Assert.AreEqual(BugState.Resolved, bug.State);
-        }
-
-        [TestMethod]
-        public void Verify_FromResolved_TransitionsToVerified()
-        {
-            var bug = new Bug();
-            bug.Triage();
-            bug.StartWork();
-            bug.Fix();
+            bug.Analyze();
+            bug.StartFix();
             bug.Verify();
-            Assert.AreEqual(BugState.Verified, bug.State);
-        }
-
-        [TestMethod]
-        public void Close_FromVerified_TransitionsToClosed()
-        {
-            var bug = new Bug();
-            bug.Triage();
-            bug.StartWork();
-            bug.Fix();
-            bug.Verify();
-            bug.Close();
-            Assert.AreEqual(BugState.Closed, bug.State);
-        }
-
-        [TestMethod]
-        public void Reopen_FromClosed_TransitionsToInProgress()
-        {
-            var bug = new Bug();
-            bug.Triage();
-            bug.StartWork();
-            bug.Fix();
-            bug.Verify();
-            bug.Close();
-            bug.Reopen();
-            Assert.AreEqual(BugState.InProgress, bug.State);
-        }
-
-        [TestMethod]
-        public void Reopen_FromRejected_TransitionsToInProgress()
-        {
-            var bug = new Bug();
-            bug.Triage();
             bug.Reject();
-            bug.Reopen();
-            Assert.AreEqual(BugState.InProgress, bug.State);
+            bug.AssignToFix();
+            Assert.AreEqual(State.Fixing, bug.CurrentState);
         }
 
         [TestMethod]
-        [ExpectedException(typeof(InvalidOperationException))]
-        public void InvalidTransition_FromNewToFix_ThrowsException()
+        public void Triage_NeedMoreInfo_ThenCloseAsNotReproducible()
         {
             var bug = new Bug();
-            bug.Fix();
+            bug.Analyze();
+            bug.AskMoreInfo();
+            Assert.AreEqual(State.NeedMoreInfo, bug.CurrentState);
+            bug.CloseAsNotReproducible();
+            Assert.AreEqual(State.Closed, bug.CurrentState);
+            Assert.AreEqual("NotReproducible - Нужно больше информации", bug.CloseReason);
+        }
+
+        [TestMethod]
+        public void Triage_AnotherProduct_CloseAsNotDefect()
+        {
+            var bug = new Bug();
+            bug.Analyze();
+            bug.ProblemAnotherProduct();
+            bug.CloseAsNotDefect();
+            Assert.AreEqual(State.Closed, bug.CurrentState);
+            Assert.AreEqual("NotDefect - Проблема другого продукта", bug.CloseReason);
+        }
+
+        [TestMethod]
+        public void Triage_SeparateSolution_CloseAsDuplicate()
+        {
+            var bug = new Bug();
+            bug.Analyze();
+            bug.NeedSeparateSolution();
+            bug.CloseAsDuplicate();
+            Assert.AreEqual(State.Closed, bug.CurrentState);
+            Assert.AreEqual("Duplicate - Нужно отдельное решение", bug.CloseReason);
+        }
+
+        [TestMethod]
+        public void ClosedBug_CanBeReopened()
+        {
+            var bug = new Bug();
+            bug.Analyze();
+            bug.StartFix();
+            bug.Verify();
+            bug.Accept(); // закрыт
+            bug.Reopen();
+            Assert.AreEqual(State.Reopened, bug.CurrentState);
         }
     }
 }
