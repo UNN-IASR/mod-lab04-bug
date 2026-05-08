@@ -24,11 +24,14 @@ jobs:
 
     - name: Build solution
       run: msbuild ST-4.sln /p:Configuration=Release
-      
+
     - name: Run MSTest tests
-      shell: cmd
+      shell: powershell
       run: |
-        for /f "usebackq tokens=*" %%i in (`dir /s /b "C:\Program Files\*\*\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe"`) do (
-          "%%i" "BugTests\bin\Release\BugTests.dll"
-          exit /b 0
-        )
+        $vstest = Get-ChildItem -Path "C:\Program Files\Microsoft Visual Studio" -Filter "vstest.console.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($vstest) {
+          & $vstest.FullName "BugTests\bin\Release\BugTests.dll"
+        } else {
+          Write-Host "vstest.console.exe not found"
+          exit 1
+        }
