@@ -18,8 +18,9 @@ jobs:
       with:
         dotnet-version: 8.0.x
 
-    - name: Build
-      run: dotnet build BugTests/BugTests.csproj --configuration Release
-
-    - name: Test
-      run: dotnet test BugTests/BugTests.csproj --configuration Release --verbosity normal
+    - name: Build and Test
+      run: |
+        dotnet restore
+        dotnet build BugPro/BugPro.csproj --configuration Release
+        dotnet build BugTests/BugTests.csproj --configuration Release
+        dotnet test BugTests/BugTests.csproj --configuration Release --verbosity normal
