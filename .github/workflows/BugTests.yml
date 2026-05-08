@@ -8,30 +8,21 @@ on:
 
 jobs:
   test:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
 
-    - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v2
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
 
-    - name: Setup NuGet
-      uses: NuGet/setup-nuget@v2
+    - name: Restore dependencies
+      run: dotnet restore
 
-    - name: Restore NuGet packages
-      run: nuget restore ST-4.sln
+    - name: Build
+      run: dotnet build --no-restore
 
-    - name: Build solution
-      run: msbuild ST-4.sln /p:Configuration=Release
-
-    - name: Run MSTest tests
-      shell: powershell
-      run: |
-        $vstest = Get-ChildItem -Path "C:\Program Files\Microsoft Visual Studio" -Filter "vstest.console.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-        if ($vstest) {
-          & $vstest.FullName "BugTests\bin\Release\BugTests.dll"
-        } else {
-          Write-Host "vstest.console.exe not found"
-          exit 1
-        }
+    - name: Run tests
+      run: dotnet test --no-build --verbosity normal
