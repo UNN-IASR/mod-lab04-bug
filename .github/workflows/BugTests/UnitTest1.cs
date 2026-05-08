@@ -136,7 +136,7 @@ namespace BugTests
             bug.Analyze();
             bug.StartFix();
             bug.Verify();
-            bug.Accept(); // закрыт
+            bug.Accept(); 
             bug.Reopen();
             Assert.AreEqual(State.Reopened, bug.CurrentState);
         }
