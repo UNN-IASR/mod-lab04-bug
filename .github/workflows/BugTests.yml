@@ -20,14 +20,16 @@ jobs:
 
     - name: Install .NET 8 runtime
       run: |
+        sudo apt-get update
+        sudo apt-get install -y dotnet-runtime-8.0
         dotnet --list-runtimes
-        dotnet --list-sdks
 
     - name: Restore dependencies
-      run: dotnet restore ST-4.sln
+      run: dotnet restore
 
-    - name: Build solution
-      run: dotnet build ST-4.sln --no-restore --configuration Release
+    - name: Build
+      run: dotnet build --configuration Release
 
-    - name: Run tests
-      run: dotnet test ST-4.sln --no-build --configuration Release --verbosity normal
+    - name: Run tests directly
+      run: dotnet test BugTests/BugTests.csproj --configuration Release --verbosity normal
+      working-directory: .
