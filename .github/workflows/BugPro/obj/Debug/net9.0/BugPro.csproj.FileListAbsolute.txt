@@ -1,0 +1,6 @@
+c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.csproj.AssemblyReference.cache
+c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.AssemblyInfoInputs.cache
+c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.AssemblyInfo.cs
+c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.csproj.CoreCompileInputs.cache
+c:\Users\Владислав\Desktop\програм\Информационные системы\лаба 4\mod-lab04-bug\.github\workflows\BugPro\obj\Debug\net9.0\BugPro.sourcelink.json

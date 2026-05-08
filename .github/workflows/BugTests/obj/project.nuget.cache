@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "dgSpecHash": "Vo0V/bnVYRk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Владислав\\Desktop\\програм\\Информационные системы\\лаба 4\\mod-lab04-bug\\.github\\workflows\\BugTests\\BugTests.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.applicationinsights\\2.21.0\\microsoft.applicationinsights.2.21.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.codecoverage\\17.9.0\\microsoft.codecoverage.17.9.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.net.test.sdk\\17.9.0\\microsoft.net.test.sdk.17.9.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.testing.extensions.telemetry\\1.0.0\\microsoft.testing.extensions.telemetry.1.0.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.testing.extensions.trxreport.abstractions\\1.0.0\\microsoft.testing.extensions.trxreport.abstractions.1.0.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.testing.extensions.vstestbridge\\1.0.0\\microsoft.testing.extensions.vstestbridge.1.0.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.testing.platform\\1.0.0\\microsoft.testing.platform.1.0.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.testing.platform.msbuild\\1.0.0\\microsoft.testing.platform.msbuild.1.0.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.testplatform.objectmodel\\17.9.0\\microsoft.testplatform.objectmodel.17.9.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\microsoft.testplatform.testhost\\17.9.0\\microsoft.testplatform.testhost.17.9.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\mstest.testadapter\\3.2.0\\mstest.testadapter.3.2.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\mstest.testframework\\3.2.0\\mstest.testframework.3.2.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\newtonsoft.json\\13.0.1\\newtonsoft.json.13.0.1.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\stateless\\5.13.0\\stateless.5.13.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\system.diagnostics.diagnosticsource\\5.0.0\\system.diagnostics.diagnosticsource.5.0.0.nupkg.sha512",
+    "C:\\Users\\Владислав\\.nuget\\packages\\system.reflection.metadata\\1.6.0\\system.reflection.metadata.1.6.0.nupkg.sha512"
+  ],
+  "logs": []
+}
