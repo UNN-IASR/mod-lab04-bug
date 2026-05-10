@@ -1,27 +1,24 @@
-name: .NET Tests
+name: .NET
 
-on:
-  push:
-  pull_request:
+on: [push, pull_request]
 
 jobs:
-  build-and-test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+    - uses: actions/checkout@v4
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '9.0.x'
 
-    - name: Restore dependencies
-      run: dotnet restore BugTests/BugTests.csproj
+    - name: Restore
+      run: dotnet restore
 
     - name: Build
-      run: dotnet build BugTests/BugTests.csproj --no-restore
+      run: dotnet build --no-restore
 
     - name: Test
-      run: dotnet test BugTests/BugTests.csproj --no-build --verbosity normal
+      run: dotnet test BugTests/BugTests.csproj --verbosity normal
