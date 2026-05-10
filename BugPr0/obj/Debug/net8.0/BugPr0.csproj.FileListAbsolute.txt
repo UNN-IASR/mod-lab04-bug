@@ -1,0 +1,15 @@
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\bin\Debug\net8.0\BugPr0.exe
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\bin\Debug\net8.0\BugPr0.deps.json
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\bin\Debug\net8.0\BugPr0.runtimeconfig.json
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\bin\Debug\net8.0\BugPr0.dll
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\bin\Debug\net8.0\BugPr0.pdb
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\BugPr0.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\BugPr0.AssemblyInfoInputs.cache
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\BugPr0.AssemblyInfo.cs
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\BugPr0.csproj.CoreCompileInputs.cache
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\BugPr0.sourcelink.json
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\BugPr0.dll
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\refint\BugPr0.dll
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\BugPr0.pdb
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\BugPr0.genruntimeconfig.cache
+C:\Users\Кирюшик\source\repos\mod-lab04-bug\BugPr0\obj\Debug\net8.0\ref\BugPr0.dll
